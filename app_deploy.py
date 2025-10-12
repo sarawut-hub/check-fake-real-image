@@ -5,7 +5,6 @@ import torch.nn.functional as F
 import torchvision.transforms as transforms
 from PIL import Image
 import numpy as np
-import cv2
 import timm
 from torchvision import models
 import matplotlib.pyplot as plt
@@ -15,8 +14,8 @@ from transformers import ViTForImageClassification, ViTImageProcessor
 import warnings
 warnings.filterwarnings('ignore')
 
-# กำหนด device
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+# กำหนด device (บังคับใช้ CPU สำหรับ cloud deployment)
+device = torch.device('cpu')
 
 # ========== Model Architectures (คัดลอกมาจาก modelAi.py) ==========
 
@@ -184,8 +183,8 @@ def load_models():
             if os.path.exists(model_path):
                 st.sidebar.info(f"🔄 กำลังโหลด {model_name}...")
                 
-                # โหลดไฟล์
-                checkpoint = torch.load(model_path, map_location='cpu')
+                # โหลดไฟล์ (บังคับใช้ CPU เพื่อความเข้ากันได้กับ cloud deployment)
+                checkpoint = torch.load(model_path, map_location='cpu', weights_only=False)
                 
                 # ตรวจสอบรูปแบบของไฟล์ที่โหลดมา
                 model = None
